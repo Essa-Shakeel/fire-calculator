@@ -1,0 +1,14 @@
+{
+  "name": "fire-calculator",
+  "version": "1.0.0",
+  "description": "Your FIRE number, years to freedom, plus Lean, Fat, Coast and Barista FIRE in one view.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/fire-calculator/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

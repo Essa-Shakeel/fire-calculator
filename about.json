@@ -1,0 +1,11 @@
+{
+  "features": [
+    "FIRE number from spending and a safe withdrawal rate, 4% by default",
+    "Lean and Fat FIRE targets set as percentages of your spending",
+    "Month-by-month simulation of the years until you reach FI",
+    "Coast FIRE amount needed today, and Barista FIRE part-time income gap",
+    "Portfolio chart against the FIRE number, runs in your browser with nothing sent anywhere"
+  ],
+  "how": "FIRE number is `spending / withdrawal rate`. Savings are take-home pay minus spending, added monthly at the real return `(1 + real)^(1/12) - 1`. Coast FIRE is `FIRE number / (1 + real)^years to retirement`. Barista income is `spending - invested x withdrawal rate`, never below zero.",
+  "topics": ["fire", "financial-independence", "retirement-planning", "personal-finance"]
+}

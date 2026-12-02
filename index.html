@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" style="--accent:#7c3aed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FIRE Calculator · Free Open-Source Calculator</title>
+<meta name="description" content="Your FIRE number, years to freedom, plus Lean, Fat, Coast and Barista FIRE in one view.">
+<meta property="og:title" content="FIRE Calculator">
+<meta property="og:description" content="Your FIRE number, years to freedom, plus Lean, Fat, Coast and Barista FIRE in one view.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/fire-calculator/">
+<meta property="og:image" content="https://essa-shakeel.github.io/fire-calculator/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/fire-calculator/assets/og.png">
+<meta name="theme-color" content="#7c3aed">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#38 · Investing</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/fire-calculator">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>FIRE Calculator</h1>
+    <p class="lead">Your FIRE number, years to freedom, plus Lean, Fat, Coast and Barista FIRE in one view.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <div class="row">
+        <label class="field"><span>Current age</span><input type="number" name="age" value="38" min="0" max="100" step="1"></label>
+        <label class="field"><span>Target retirement age</span><input type="number" name="retAge" value="65" min="0" max="100" step="1"></label>
+      </div>
+      <label class="field"><span>Take-home pay per year ($)</span><input type="number" name="income" value="96000" min="0" step="any"><small>After tax. Savings are this minus spending.</small></label>
+      <label class="field"><span>Spending per year ($)</span><input type="number" name="expenses" value="52000" min="0" step="any"><small>Today's dollars, including rent and debt payments</small></label>
+      <label class="field"><span>Invested now ($)</span><input type="number" name="invested" value="186400" min="0" step="any"><small>RRSP, TFSA and non-registered combined</small></label>
+      <div class="row">
+        <label class="field"><span>Real return (%)</span><input type="number" name="real" value="5" step="any"><small>After inflation</small></label>
+        <label class="field"><span>Safe withdrawal rate (%)</span><input type="number" name="swr" value="4" min="0.5" max="10" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Lean FIRE (% of spending)</span><input type="number" name="lean" value="70" min="0" step="any"></label>
+        <label class="field"><span>Fat FIRE (% of spending)</span><input type="number" name="fat" value="150" min="0" step="any"></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Portfolio against your FIRE number</h3>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of portfolio value by year against the FIRE number"></canvas></div>
+      <h3>Targets</h3>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p><strong>FIRE number</strong> is the portfolio that pays your spending at the safe withdrawal rate: <code>spending / withdrawal rate</code>. At 4%, spending of $52,000 needs $1,300,000. Lean FIRE and Fat FIRE use the same formula with your lean and fat percentages of spending.</p>
+    <p><strong>Years to FI</strong> grows the portfolio month by month at the real return, adding one twelfth of the yearly savings each month. Savings are take-home pay minus spending. The first month the balance reaches the FIRE number is the answer. The simulation stops at 100 years.</p>
+    <p><strong>Coast FIRE</strong> is the amount you would need invested today to reach the FIRE number by retirement age without saving more: <code>FIRE number / (1 + real return) ^ years to retirement</code>.</p>
+    <p><strong>Barista FIRE</strong> is the part-time income still needed each year: <code>spending - invested x withdrawal rate</code>, never below zero.</p>
+    <p>Limits: returns are a fixed real rate, so the result ignores bad sequences of returns. Take-home pay is held flat in today's dollars, and tax on withdrawals is not modelled. Figures are editable. Verify tax and pension rules for your own situation.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/fire-calculator">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>
